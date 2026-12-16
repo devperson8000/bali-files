@@ -27,3 +27,8 @@ test('site keeps its existing Supabase function connection and admin features', 
   assert.match(js, /bali-fileshare/);
   assert.match(html, /adminPanel/);
 });
+
+test('viewer navigation combines photos and videos from both albums', () => {
+  assert.match(js, /const buckets = \["photos", "videos"\]/);
+  assert.match(js, /viewerItems/);
+});
