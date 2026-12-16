@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Our Bali trip</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<meta name="theme-color" content="#08757a">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<section id="gate" hidden><div class="sunset"><svg class="palm l" viewBox="0 0 100 160" aria-hidden="true"><path d="M30 160Q38 100 52 52l7 3Q48 105 44 160Z"/><path d="M55 52Q30 20 2 40Q32 36 55 52Q18 46 8 76Q30 56 55 52Q50 15 20 8Q48 22 55 52Q70 10 98 18Q70 28 55 52Q85 34 98 64Q78 50 55 52Q80 58 80 88Q70 64 55 52Z"/></svg><svg class="palm r" viewBox="0 0 100 160" aria-hidden="true"><path d="M30 160Q38 100 52 52l7 3Q48 105 44 160Z"/><path d="M55 52Q30 20 2 40Q32 36 55 52Q18 46 8 76Q30 56 55 52Q50 15 20 8Q48 22 55 52Q70 10 98 18Q70 28 55 52Q85 34 98 64Q78 50 55 52Q80 58 80 88Q70 64 55 52Z"/></svg><h1>Our Bali trip</h1><p>Every photo and video from the crew, in one spot.</p><svg class="scene" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#08757a" d="M0 45Q50 25 100 45T200 45T300 45T400 45V90H0Z"/><path fill="#fff6e4" d="M0 68Q50 50 100 68T200 68T300 68T400 68V90H0Z"/></svg></div><main class="panel">
+  <form id="gateForm">
+    <input id="code" type="password" placeholder="Family access code" aria-label="Family access code" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required>
+    <button type="button" id="toggleCode" aria-pressed="false">Show</button><button class="primary">Let me in</button>
+  </form>
+  <p class="err" id="gateErr" role="alert"></p>
+</main></section>
+
+<section id="who" hidden><div class="sunset"><svg class="palm l" viewBox="0 0 100 160" aria-hidden="true"><path d="M30 160Q38 100 52 52l7 3Q48 105 44 160Z"/><path d="M55 52Q30 20 2 40Q32 36 55 52Q18 46 8 76Q30 56 55 52Q50 15 20 8Q48 22 55 52Q70 10 98 18Q70 28 55 52Q85 34 98 64Q78 50 55 52Q80 58 80 88Q70 64 55 52Z"/></svg><svg class="palm r" viewBox="0 0 100 160" aria-hidden="true"><path d="M30 160Q38 100 52 52l7 3Q48 105 44 160Z"/><path d="M55 52Q30 20 2 40Q32 36 55 52Q18 46 8 76Q30 56 55 52Q50 15 20 8Q48 22 55 52Q70 10 98 18Q70 28 55 52Q85 34 98 64Q78 50 55 52Q80 58 80 88Q70 64 55 52Z"/></svg><h1>Who’s this?</h1><p>Choose your name once. We’ll remember it on this device.</p><svg class="scene" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#08757a" d="M0 45Q50 25 100 45T200 45T300 45T400 45V90H0Z"/><path fill="#fff6e4" d="M0 68Q50 50 100 68T200 68T300 68T400 68V90H0Z"/></svg></div><main><div class="names" id="names"></div></main></section>
+
+<section id="app" hidden>
+  <nav aria-label="Main"><div>
+    <span class="brand">Our Bali trip</span>
+    <button id="switch">Switch person</button><button id="lock">Lock</button>
+    <div class="tabs">
+      <button data-tab="">Home</button><button data-tab="photos">Photos</button><button data-tab="videos">Videos</button>
+    </div>
+  </div></nav>
+  <div id="home"><div class="sunset"><svg class="palm l" viewBox="0 0 100 160" aria-hidden="true"><path d="M30 160Q38 100 52 52l7 3Q48 105 44 160Z"/><path d="M55 52Q30 20 2 40Q32 36 55 52Q18 46 8 76Q30 56 55 52Q50 15 20 8Q48 22 55 52Q70 10 98 18Q70 28 55 52Q85 34 98 64Q78 50 55 52Q80 58 80 88Q70 64 55 52Z"/></svg><svg class="palm r" viewBox="0 0 100 160" aria-hidden="true"><path d="M30 160Q38 100 52 52l7 3Q48 105 44 160Z"/><path d="M55 52Q30 20 2 40Q32 36 55 52Q18 46 8 76Q30 56 55 52Q50 15 20 8Q48 22 55 52Q70 10 98 18Q70 28 55 52Q85 34 98 64Q78 50 55 52Q80 58 80 88Q70 64 55 52Z"/></svg><h1><span id="hello"></span></h1><p>What do you want to relive?</p><svg class="scene" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#08757a" d="M0 45Q50 25 100 45T200 45T300 45T400 45V90H0Z"/><path fill="#fff6e4" d="M0 68Q50 50 100 68T200 68T300 68T400 68V90H0Z"/></svg></div>
+    <main><div class="folders">
+      <button class="folder" data-open="photos">Photos<small id="count-photos">Open the album</small></button>
+      <button class="folder videos" data-open="videos">Videos<small id="count-videos">Press play</small></button>
+    </div>
+    <section id="driveAdmin" class="drive-panel" hidden>
+      <h2>Cloud storage</h2>
+      <p>Connect the two Google Drive accounts that will hold new photos and videos. Keep the correct Google account selected when each connection opens.</p>
+      <div class="drive-accounts">
+        <div class="drive-account"><div><strong>Drive account 1</strong><span id="drive1State">Not connected</span></div><button id="connectDrive1" class="primary">Connect</button></div>
+        <div class="drive-account"><div><strong>Drive account 2</strong><span id="drive2State">Not connected</span></div><button id="connectDrive2" class="primary">Connect</button></div>
+      </div>
+      <div class="drive-message" id="driveMessage" role="status">Storage setup is only visible to Mitch.</div>
+      <div class="admin-launch">
+        <button type="button" class="primary" id="adminToggle">Admin Panel</button>
+        <span>Private site controls and activity</span>
+      </div>
+      <section id="adminPanel" class="admin-panel" hidden>
+        <div id="adminGate">
+          <h2>Admin access</h2>
+          <p>Enter the separate admin passcode to view private site statistics and activity.</p>
+          <form id="adminLoginForm" class="admin-login">
+            <input id="adminCode" type="password" placeholder="Admin passcode" autocomplete="current-password" required>
+            <button class="primary" type="submit" id="adminLoginButton">Unlock admin</button>
+          </form>
+          <p id="adminErr" class="admin-error" role="alert"></p>
+        </div>
+        <div id="adminView" hidden>
+          <div class="admin-heading">
+            <div><h2>Site overview</h2><p id="adminUpdated">Live activity and storage overview</p></div>
+            <div class="admin-actions"><button type="button" id="adminRefresh">Refresh</button><button type="button" id="adminLock">Lock panel</button></div>
+          </div>
+          <div class="admin-stats">
+            <article class="admin-stat"><span>Online now</span><strong id="statOnline">—</strong></article>
+            <article class="admin-stat"><span>Total visits</span><strong id="statVisits">—</strong></article>
+            <article class="admin-stat"><span>People joined</span><strong id="statPeople">—</strong></article>
+            <article class="admin-stat"><span>Media uploads</span><strong id="statUploads">—</strong></article>
+          </div>
+          <div class="admin-columns">
+            <section class="admin-card">
+              <h3>Storage usage</h3>
+              <strong class="admin-storage-total" id="storageTotal">—</strong>
+              <p>Tracked media stored by the website, not the full Google Drive account quota.</p>
+              <div class="admin-storage-row"><span>Photos</span><b id="photosStorage">—</b></div>
+              <div class="admin-storage-row"><span>Videos</span><b id="videosStorage">—</b></div>
+              <div class="admin-storage-row"><span>Google Drive media</span><b id="driveStorage">—</b></div>
+              <div class="admin-storage-row"><span>Supabase Storage media</span><b id="supabaseStorage">—</b></div>
+            </section>
+            <section class="admin-card">
+              <h3>Connected storage accounts</h3>
+              <div id="adminDriveAccounts" class="admin-list"></div>
+            </section>
+          </div>
+          <div class="admin-columns">
+            <section class="admin-card">
+              <h3>People online</h3>
+              <p class="admin-muted">Active in the last 2 minutes.</p>
+              <div id="adminOnline" class="admin-list"></div>
+            </section>
+            <section class="admin-card">
+              <h3>People who have joined</h3>
+              <p class="admin-muted">Only counted after choosing a name and entering the site.</p>
+              <div id="adminPeople" class="admin-list"></div>
+            </section>
+          </div>
+          <div class="admin-columns">
+            <section class="admin-card">
+              <h3>Recent visits</h3>
+              <div id="adminVisits" class="admin-list"></div>
+            </section>
+            <section class="admin-card">
+              <h3>Recent uploads</h3>
+              <div id="adminUploads" class="admin-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </section>
+    </main>
+  </div>
+  <main id="folder" hidden>
+    <div class="bar">
+      <h1 id="title"></h1>
+      <label class="btn primary" id="upLabel"><span id="upText"></span><input id="file" type="file" multiple style="position:absolute;opacity:0;width:1px"></label>
+    </div>
+    <div id="status" role="status"></div>
+    <div class="grid" id="grid"></div>
+    <p class="more"><button id="more" hidden>Show more</button></p>
+  </main>
+</section>
+
+<dialog id="viewer" aria-label="Media viewer">
+  <div class="viewer-head">
+    <p id="caption"></p>
+    <div class="viewer-actions">
+      <button type="button" id="fullscreen" aria-label="Enter fullscreen">⛶ Fullscreen</button>
+      <button type="button" id="close" aria-label="Close viewer">✕</button>
+    </div>
+  </div>
+  <div id="stage"></div>
+  <div class="viewer-controls">
+    <button type="button" id="prev" aria-label="Previous media" title="Previous (←)">←</button>
+    <span id="viewerCounter" aria-live="polite"></span>
+    <button type="button" id="next" aria-label="Next media" title="Next (→)">→</button>
+    <span class="viewer-spacer"></span>
+    <button type="button" id="dl" class="primary">Download</button>
+    <button type="button" id="deleteMedia" class="danger" hidden>Delete</button>
+  </div>
+  <p class="viewer-hint">Use ← → to browse · Esc to close</p>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
