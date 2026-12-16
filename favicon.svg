@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ffd65a"/><stop offset="1" stop-color="#ff754d"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#159b9a"/><stop offset="1" stop-color="#075c63"/></linearGradient>
+    <clipPath id="round"><circle cx="32" cy="32" r="30"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="#0d4b43"/>
+  <g clip-path="url(#round)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <circle cx="43" cy="22" r="11" fill="#ffe998" opacity=".95"/>
+    <path d="M0 39 Q10 35 20 39 T40 39 T64 39 V64 H0Z" fill="url(#sea)"/>
+    <path d="M0 46 Q8 42 16 46 T32 46 T48 46 T64 46" fill="none" stroke="#7ce0ce" stroke-width="2.5"/>
+    <path d="M0 55 Q8 51 16 55 T32 55 T48 55 T64 55" fill="none" stroke="#a2eee0" stroke-width="2" opacity=".9"/>
+    <path d="M22 58 C24 47 27 36 33 25" fill="none" stroke="#104a38" stroke-width="4.5" stroke-linecap="round"/>
+    <g fill="none" stroke="#104a38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M33 26 Q23 12 8 15 Q21 17 33 26"/>
+      <path d="M33 26 Q29 9 18 5 Q27 15 33 26"/>
+      <path d="M33 26 Q39 9 54 8 Q43 16 33 26"/>
+      <path d="M33 26 Q50 16 61 24 Q46 22 33 26"/>
+      <path d="M33 26 Q44 28 51 39 Q40 34 33 26"/>
+    </g>
+  </g>
+</svg>
