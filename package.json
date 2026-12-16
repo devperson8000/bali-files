@@ -1,0 +1,9 @@
+{
+  "name": "bali-files",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Family Bali trip photo and video sharing website",
+  "scripts": {
+    "test": "node --test"
+  }
+}
