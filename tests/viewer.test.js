@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const html = fs.readFileSync('index.html', 'utf8');
-const js = fs.readFileSync('app.js', 'utf8');
+const js = fs.readFileSync('app.js', 'utf8') + fs.readFileSync('app-extra.js', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 
 test('media viewer has a fullscreen control', () => {
