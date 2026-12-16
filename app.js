@@ -18,6 +18,7 @@ const store = {
 };
 let accessToken = store.get("shelf-access-token");
 let user = store.get("shelf-name"), folder = null, offset = 0, current = 0, items = [], busy = false;
+let viewerItems = [], viewerQueueCache = null, viewerQueueLoading = null, viewerQueueLoadedAt = 0;
 let siteSessionId = store.get("shelf-visit-id"), presenceStarted = false, presencePage = "Home";
 let adminToken = store.get("shelf-admin-token");
 
