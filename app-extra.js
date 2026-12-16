@@ -22,7 +22,7 @@ async function counts() {
   } catch (error) { status("Couldn’t load album counts: " + error.message) }
 }
 
-function refresh() { items = []; offset = 0; $("grid").replaceChildren(); $("more").hidden = true; load() }
+function refresh() { items = []; viewerQueueCache = null; viewerQueueLoadedAt = 0; offset = 0; $("grid").replaceChildren(); $("more").hidden = true; load() }
 
 function status(text, spinning) {
   $("status").replaceChildren();
@@ -77,42 +77,127 @@ function card(row, url) {
   return el;
 }
 
-function openViewer(i) {
-  const { row, url } = items[i];
-  current = i;
-  $("prev").disabled = i === 0; $("next").disabled = i === items.length - 1;
-  $("viewerCounter").textContent = (i + 1) + " / " + items.length;
+function updateViewerControls() {
+  const entry = viewerItems[current];
+  if (!entry) return;
+  const total = viewerItems.length;
+  const kind = entry.row.bucket === "photos" ? "Photo" : "Video";
+  $("viewerCounter").textContent = total > 1 ? kind + " · " + (current + 1) + " / " + total : kind;
+  $("prev").disabled = current <= 0;
+  $("next").disabled = current >= total - 1;
   $("deleteMedia").hidden = false;
-  $("deleteMedia").textContent = row.bucket === "photos" ? "Delete photo" : "Delete video";
-  $("caption").textContent = row.name + " · Uploaded by " + row.uploader + " · " + new Date(row.created_at).toLocaleDateString([], { dateStyle: "medium" });
-  const m = document.createElement(row.bucket === "photos" ? "img" : "video");
-  m.src = url;
-  if (row.bucket === "videos") { m.controls = true; m.autoplay = true; m.playsInline = true }
-  else { m.alt = row.name; m.decoding = "async" }
-  m.onerror = () => $("stage").textContent = "This browser can’t show this format. Download it to view it.";
-  $("stage").replaceChildren(m);
+  $("deleteMedia").textContent = entry.row.bucket === "photos" ? "Delete photo" : "Delete video";
 }
-function step(d) { if (items[current + d]) openViewer(current + d) }
+
+function renderViewerMedia() {
+  const entry = viewerItems[current];
+  if (!entry) return;
+  const row = entry.row;
+  $("caption").textContent = row.name + " · Uploaded by " + row.uploader + " · " +
+    new Date(row.created_at).toLocaleDateString([], { dateStyle: "medium" });
+  const media = document.createElement(row.bucket === "photos" ? "img" : "video");
+  media.src = entry.url;
+  if (row.bucket === "videos") {
+    media.controls = true;
+    media.autoplay = true;
+    media.playsInline = true;
+    media.preload = "metadata";
+  } else {
+    media.alt = row.name;
+    media.decoding = "async";
+  }
+  media.onerror = () => $("stage").textContent = "This browser can’t show this format. Download it to view it.";
+  $("stage").replaceChildren(media);
+  updateViewerControls();
+}
+
+function applyViewerQueue(queue) {
+  const activePath = viewerItems[current] && viewerItems[current].row.path;
+  if (!activePath) return;
+  const nextIndex = queue.findIndex(entry => entry.row.path === activePath);
+  if (nextIndex < 0) return;
+  viewerItems = queue;
+  current = nextIndex;
+  updateViewerControls();
+}
+
+async function loadCombinedViewerQueue() {
+  if (viewerQueueCache && Date.now() - viewerQueueLoadedAt < 30 * 60 * 1000) {
+    applyViewerQueue(viewerQueueCache);
+    return;
+  }
+  if (viewerQueueLoading) {
+    await viewerQueueLoading;
+    return;
+  }
+  viewerQueueLoading = (async () => {
+    const buckets = ["photos", "videos"];
+    const collections = await Promise.all(buckets.map(async bucket => {
+      const collected = [];
+      let from = 0;
+      while (from < 10000) {
+        const result = await api("list", { bucket, from, limit: PAGE });
+        const rows = result.rows || [];
+        collected.push(...rows.map(row => ({ row, url: row.signedUrl })));
+        from += rows.length;
+        if (rows.length < PAGE) break;
+      }
+      return collected;
+    }));
+    const combined = collections.flat().sort((a, b) =>
+      new Date(b.row.created_at).getTime() - new Date(a.row.created_at).getTime()
+    );
+    viewerQueueCache = combined;
+    viewerQueueLoadedAt = Date.now();
+    if ($("viewer").open) applyViewerQueue(combined);
+  })();
+  try {
+    await viewerQueueLoading;
+  } catch (error) {
+    console.warn("Could not load the combined Photos and Videos viewer queue:", error);
+  } finally {
+    viewerQueueLoading = null;
+  }
+}
+
+function openViewer(i) {
+  viewerItems = items.slice();
+  current = i;
+  renderViewerMedia();
+  loadCombinedViewerQueue();
+}
+
+function step(direction) {
+  if (current + direction < 0 || current + direction >= viewerItems.length) return;
+  current += direction;
+  renderViewerMedia();
+}
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
+
 function syncFullscreenButton() {
   const active = document.fullscreenElement === $("viewer") || $("viewer").classList.contains("viewer-fullscreen");
   $("fullscreen").textContent = active ? "⛶ Exit fullscreen" : "⛶ Fullscreen";
   $("fullscreen").setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
 }
+
 async function toggleViewerFullscreen() {
   const viewer = $("viewer");
   try {
     if (document.fullscreenElement === viewer) { await document.exitFullscreen(); return; }
-    if (viewer.classList.contains("viewer-fullscreen")) { viewer.classList.remove("viewer-fullscreen"); syncFullscreenButton(); return; }
+    if (viewer.classList.contains("viewer-fullscreen")) {
+      viewer.classList.remove("viewer-fullscreen");
+      syncFullscreenButton();
+      return;
+    }
     if (viewer.requestFullscreen) await viewer.requestFullscreen();
     else viewer.classList.add("viewer-fullscreen");
   } catch {
-    // Safari and some mobile browsers do not support fullscreen on dialog elements.
     viewer.classList.add("viewer-fullscreen");
   }
   syncFullscreenButton();
 }
+
 $("fullscreen").onclick = toggleViewerFullscreen;
 document.addEventListener("fullscreenchange", syncFullscreenButton);
 $("viewer").onkeydown = e => {
@@ -127,8 +212,8 @@ $("viewer").onclose = async () => {
   if (document.fullscreenElement === $("viewer")) { try { await document.exitFullscreen(); } catch {} }
   syncFullscreenButton();
 };
-$("dl").onclick = () => { if (items[current]) download(items[current].row); };
-$("deleteMedia").onclick = () => { if (items[current]) deleteMedia(items[current].row, $("deleteMedia")); };
+$("dl").onclick = () => { if (viewerItems[current]) download(viewerItems[current].row); };
+$("deleteMedia").onclick = () => { if (viewerItems[current]) deleteMedia(viewerItems[current].row, $("deleteMedia")); };
 
 async function deleteMedia(row, button) {
   if (row.bucket !== "photos" && row.bucket !== "videos") return;
@@ -139,7 +224,8 @@ async function deleteMedia(row, button) {
   if (button) button.disabled = true;
   try {
     await api("delete", { bucket: row.bucket, path: row.path });
-    if ($("viewer").open && items[current]?.row.path === row.path) $("viewer").close();
+    viewerQueueCache = null; viewerQueueLoadedAt = 0;
+    if ($("viewer").open && viewerItems[current]?.row.path === row.path) $("viewer").close();
     status((label === "photo" ? "Photo" : "Video") + " deleted.");
     refresh();
     await counts();
