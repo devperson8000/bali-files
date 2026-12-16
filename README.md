@@ -6,7 +6,7 @@ The source code for the Bali family photo and video sharing website.
 
 - index.html — page structure and family entry screen
 - styles.css — responsive tropical styling and media viewer layout
-- app.js — family access, albums, uploads, downloads, presence, and Mitch-only admin panel
+- app.js and app-extra.js — family access, albums, uploads, downloads, presence, and Mitch-only admin panel
 - favicon.svg — site icon
 - tests/viewer.test.js — regression checks for the media viewer and backend connection
 
